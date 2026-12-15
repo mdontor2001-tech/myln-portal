@@ -6696,78 +6696,46 @@ mentorAttendanceStudentSelect.classList.add("mentor-attendance-input");
   });
   console.log("Before creating statistics section");
   console.log("Logout button found:", document.getElementById("logoutButton"));
-document.getElementById("logoutButton").addEventListener(
-  "click",
-  async () => {
+
+document.addEventListener("click", async (event) => {
+  const button = event.target.closest("#logoutButton");
+
+  if (!button) return;
+
+  console.log("Logout button clicked!");
+
+  try {
     const { error } = await client.auth.signOut();
 
     if (error) {
+      console.error("Logout error:", error);
       alert("Logout failed: " + error.message);
       return;
     }
 
-    const { data } = await client.auth.getSession();
+    const { data, error: sessionError } =
+      await client.auth.getSession();
+
+    if (sessionError) {
+      console.error("Session check error:", sessionError);
+    }
 
     console.log("Session after logout:", data.session);
 
-if (data.session === null) {
-  console.log("Logout successful. Reloading page...");
-  window.location.replace(window.location.pathname);
-} else {
-  console.log("Session is still active:", data.session);
-  alert("Session is still active. Please check the Console.");
-}
+    if (data.session === null) {
+      alert("Logout successful!");
+      window.location.reload();
+    } else {
+      alert("Session is still active. Please check Console.");
+    }
+  } catch (error) {
+    console.error("Unexpected logout error:", error);
+    alert("Logout failed: " + error.message);
   }
-);
-  console.log("MYLN index.html loaded");
-  
-document
-  .getElementById("verifyCertificateForm")
-  .addEventListener("submit", async function (event) {
-    event.preventDefault();
+});
 
-    const certificateNumber = document
-      .getElementById("certificateNumber")
-      .value.trim()
-      .toUpperCase();
+console.log("MYLN Logout listener registered");
 
-    const result = document.getElementById("verificationResult");
-    result.textContent = "Verifying certificate...";
-
-    const { data: certificates, error } = await client.rpc(
-      "verify_myln_certificate",
-      { lookup_number: certificateNumber }
-    );
-
-    if (error) {
-      result.textContent =
-        "Verification failed. Please try again later.";
-      console.error("Certificate verification error:", error);
-      return;
-    }
-
-    if (!certificates || certificates.length === 0) {
-      result.textContent = "Certificate not found. Please check the number.";
-      return;
-    }
-
-    const certificate = certificates[0];
-    result.replaceChildren();
-
-    const heading = document.createElement("h3");
-    heading.textContent = "Certificate Verified";
-
-    const number = document.createElement("p");
-    number.textContent = "Certificate No: " + certificate.certificate_number;
-
-    const course = document.createElement("p");
-    course.textContent = "Course: " + certificate.course_name;
-
-    const date = document.createElement("p");
-    date.textContent = "Issue Date: " + certificate.issue_date;
-
-    result.append(heading, number, course, date);
-  });
   
 // Automatically verify certificate when opened from a QR link
 window.addEventListener("DOMContentLoaded", function () {
