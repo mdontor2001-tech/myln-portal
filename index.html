@@ -6697,30 +6697,43 @@ mentorAttendanceStudentSelect.classList.add("mentor-attendance-input");
   console.log("Before creating statistics section");
   console.log("Logout button found:", document.getElementById("logoutButton"));
 document.addEventListener("click", async (event) => {
-  if (!event.target.closest("#logoutButton")) return;
+  const button = event.target.closest("#logoutButton");
+
+  if (!button) return;
 
   console.log("Logout button clicked!");
+
+  try {
     const { error } = await client.auth.signOut();
 
     if (error) {
+      console.error("Logout error:", error);
       alert("Logout failed: " + error.message);
       return;
     }
 
-    const { data } = await client.auth.getSession();
+    const { data, error: sessionError } =
+      await client.auth.getSession();
+
+    if (sessionError) {
+      console.error("Session check error:", sessionError);
+    }
 
     console.log("Session after logout:", data.session);
 
-if (data.session === null) {
-  console.log("Logout successful. Reloading page...");
-  window.location.replace(window.location.pathname);
-} else {
-  console.log("Session is still active:", data.session);
-  alert("Session is still active. Please check the Console.");
-}
+    if (data.session === null) {
+      alert("Logout successful!");
+      window.location.reload();
+    } else {
+      alert("Session is still active. Please check the Console.");
+    }
+  } catch (error) {
+    console.error("Unexpected logout error:", error);
+    alert("Logout failed: " + error.message);
   }
-);
-  console.log("MYLN index.html loaded");
+});
+
+console.log("MYLN Logout listener registered");
   
 document
   .getElementById("verifyCertificateForm")
