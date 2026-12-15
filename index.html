@@ -6696,7 +6696,6 @@ mentorAttendanceStudentSelect.classList.add("mentor-attendance-input");
   });
   console.log("Before creating statistics section");
   console.log("Logout button found:", document.getElementById("logoutButton"));
-
 document.addEventListener("click", async (event) => {
   const button = event.target.closest("#logoutButton");
 
@@ -6726,7 +6725,7 @@ document.addEventListener("click", async (event) => {
       alert("Logout successful!");
       window.location.reload();
     } else {
-      alert("Session is still active. Please check Console.");
+      alert("Session is still active. Please check the Console.");
     }
   } catch (error) {
     console.error("Unexpected logout error:", error);
@@ -6735,7 +6734,54 @@ document.addEventListener("click", async (event) => {
 });
 
 console.log("MYLN Logout listener registered");
+  
+document
+  .getElementById("verifyCertificateForm")
+  .addEventListener("submit", async function (event) {
+    event.preventDefault();
 
+    const certificateNumber = document
+      .getElementById("certificateNumber")
+      .value.trim()
+      .toUpperCase();
+
+    const result = document.getElementById("verificationResult");
+    result.textContent = "Verifying certificate...";
+
+    const { data: certificates, error } = await client.rpc(
+      "verify_myln_certificate",
+      { lookup_number: certificateNumber }
+    );
+
+    if (error) {
+      result.textContent =
+        "Verification failed. Please try again later.";
+      console.error("Certificate verification error:", error);
+      return;
+    }
+
+    if (!certificates || certificates.length === 0) {
+      result.textContent = "Certificate not found. Please check the number.";
+      return;
+    }
+
+    const certificate = certificates[0];
+    result.replaceChildren();
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Certificate Verified";
+
+    const number = document.createElement("p");
+    number.textContent = "Certificate No: " + certificate.certificate_number;
+
+    const course = document.createElement("p");
+    course.textContent = "Course: " + certificate.course_name;
+
+    const date = document.createElement("p");
+    date.textContent = "Issue Date: " + certificate.issue_date;
+
+    result.append(heading, number, course, date);
+  });
   
 // Automatically verify certificate when opened from a QR link
 window.addEventListener("DOMContentLoaded", function () {
