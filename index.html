@@ -986,6 +986,7 @@ card.innerHTML = `
         <button type="button" data-section="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</button>
         <p class="nav-group">People</p>
         <button type="button" data-section="student-management"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18.5 14.4c1.8.8 3 2.7 3 5.6"/></svg>Students</button>
+
         <button type="button" data-section="enrollment-management">
   <svg viewBox="0 0 24 24" fill="none"
        stroke="currentColor" stroke-width="1.8"
@@ -997,6 +998,8 @@ card.innerHTML = `
   </svg>
   Enrollments
 </button>
+
+
         <button type="button" data-section="mentor-management"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3 20c0-3.6 3-6 7-6 1.4 0 2.7.3 3.8.9"/><path d="M15.5 18.5l2 2 4-4.5"/></svg>Mentors</button>
         <button type="button" data-section="pending-student-approval"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Student approvals</button>
         <button type="button" data-section="pending-mentor-applications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg>Mentor applications</button>
@@ -2844,6 +2847,7 @@ studentSearch.addEventListener("input", renderStudents);
     });
 
     actionCell.appendChild(editButton);
+
     // Student Delete Button
 const studentDeleteBtn = document.createElement("button");
 
@@ -2910,6 +2914,8 @@ studentDeleteBtn.addEventListener("click", async () => {
 });
 
 actionCell.appendChild(studentDeleteBtn);
+
+
     row.appendChild(actionCell);
     tbody.appendChild(row);
   });
@@ -2923,6 +2929,7 @@ renderStudents();
 
   studentsSection.appendChild(tableWrapper);
 }
+
 
 
 
@@ -4009,6 +4016,9 @@ batchForm.addEventListener("submit", async (event) => {
     saveBatchButton.textContent = "Save Batch";
   }
 });
+
+        // Mentor Management
+
         const mentorsSection = addSection("Mentor Management");
         addText("p", "Loading mentors...", mentorsSection);
 
@@ -4150,6 +4160,7 @@ approvalButton.addEventListener("click", async () => {
     approvalButton.disabled = false;
   }
 });
+
 // Filter batches by selected course
 courseSelect.addEventListener("change", () => {
   const selectedCourseId = courseSelect.value;
@@ -4168,6 +4179,9 @@ courseSelect.addEventListener("change", () => {
   });
 });
         // Mentor Management
+
+
+
     const editButton = document.createElement("button");
     editButton.type = "button";
     editButton.textContent = "Edit";
@@ -5994,7 +6008,10 @@ list.style.gap = "16px";
 list.style.padding = "0";
 list.style.marginTop = "16px";
 
+
       validAssignments.forEach((assignment) => {
+
+
         const student = assignment.students;
         if (!student) return;
 
@@ -6566,7 +6583,11 @@ mentorAttendanceStudentSelect.classList.add("mentor-attendance-input");
       placeholder.textContent = "Select a student";
       mentorAttendanceStudentSelect.appendChild(placeholder);
 
+
       validAssignments.forEach((assignment) => {
+
+    
+
         if (!assignment.students) return;
 
         const option = document.createElement("option");
@@ -6661,7 +6682,20 @@ mentorAttendanceStudentSelect.classList.add("mentor-attendance-input");
     }
   }
 }
-console.log("Logout button found:", document.getElementById("logoutButton"));
+
+    } catch (error) {
+      message.textContent = error.message || "Login failed.";
+      message.style.color = "#b91c1c";
+    } finally {
+      const currentButton = document.getElementById("loginButton");
+      if (currentButton) {
+        currentButton.disabled = false;
+        currentButton.textContent = "Login";
+      }
+    }
+  });
+  console.log("Before creating statistics section");
+  console.log("Logout button found:", document.getElementById("logoutButton"));
 document.getElementById("logoutButton").addEventListener(
   "click",
   async () => {
@@ -6685,19 +6719,6 @@ if (data.session === null) {
 }
   }
 );
-
-    } catch (error) {
-      message.textContent = error.message || "Login failed.";
-      message.style.color = "#b91c1c";
-    } finally {
-      const currentButton = document.getElementById("loginButton");
-      if (currentButton) {
-        currentButton.disabled = false;
-        currentButton.textContent = "Login";
-      }
-    }
-  });
-  console.log("Before creating statistics section");
   console.log("MYLN index.html loaded");
   
 document
