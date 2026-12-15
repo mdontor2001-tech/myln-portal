@@ -6696,9 +6696,10 @@ mentorAttendanceStudentSelect.classList.add("mentor-attendance-input");
   });
   console.log("Before creating statistics section");
   console.log("Logout button found:", document.getElementById("logoutButton"));
-document.getElementById("logoutButton").addEventListener(
-  "click",
-  async () => {
+document.addEventListener("click", async (event) => {
+  if (!event.target.closest("#logoutButton")) return;
+
+  console.log("Logout button clicked!");
     const { error } = await client.auth.signOut();
 
     if (error) {
